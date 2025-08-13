@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text to Password</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #0d1117;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            margin-bottom: 1rem;
+        }
+        textarea {
+            width: 300px;
+            height: 100px;
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: none;
+            resize: none;
+            font-size: 1rem;
+        }
+        button {
+            margin-top: 1rem;
+            padding: 0.6rem 1rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            background: #238636;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2ea043;
+        }
+        #output {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffcc00;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text → Password</h1>
+    <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+    <button onclick="generatePassword()">Generate Password</button>
+    <div id="output"></div>
+
+    <script>
+        function generatePassword() {
+            const text = document.getElementById("inputText").value;
+            if (!text.trim()) {
+                document.getElementById("output").textContent = "Please enter some text.";
+                return;
+            }
+            // Simple hash-like transformation
+            let hash = 0;
+            for (let i = 0; i < text.length; i++) {
+                hash = (hash << 5) - hash + text.charCodeAt(i);
+                hash |= 0;
+            }
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+            let password = "";
+            for (let i = 0; i < 16; i++) {
+                const index = Math.abs((hash + i * 31) % chars.length);
+                password += chars[index];
+            }
+            document.getElementById("output").textContent = password;
+        }
+    </script>
+</body>
+</html>
